@@ -1,0 +1,270 @@
+/* Modern Educator Portfolio - Redesigned based on Reference */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500;700&display=swap');
+
+:root {
+    --bg-dark: #070907;
+    --bg-light: #f9fbf7;
+    --primary: #c1ff00; /* Lime Green */
+    --secondary: #1a1e1a;
+    --text-on-dark: #f8fafc;
+    --text-on-light: #070907;
+    --text-muted: #8492a6;
+    --border-dark: rgba(255, 255, 255, 0.1);
+    --border-light: rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-on-dark);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.5;
+}
+
+h1, h2, h3 {
+    font-family: 'Outfit', sans-serif;
+    text-transform: tight;
+    letter-spacing: -0.02em;
+}
+
+/* Grid System */
+.grid-container {
+    position: relative;
+    border-left: 1px solid var(--border-dark);
+    border-right: 1px solid var(--border-dark);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Navigation */
+nav {
+    border-bottom: 1px solid var(--border-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    position: sticky;
+    top: 0;
+    background: rgba(7, 9, 7, 0.8);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+.logo {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--text-on-dark);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+/* Hero Section */
+.hero {
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 2rem;
+    border-bottom: 1px solid var(--border-dark);
+    background-image: 
+        radial-gradient(circle at 50% 50%, rgba(193, 255, 0, 0.05) 0%, transparent 70%),
+        linear-gradient(var(--border-dark) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border-dark) 1px, transparent 1px);
+    background-size: 100% 100%, 100px 100px, 100px 100px;
+}
+
+.hero h1 {
+    font-size: clamp(3.5rem, 10vw, 6rem);
+    font-weight: 700;
+    line-height: 0.95;
+    margin-bottom: 2rem;
+    max-width: 900px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin-bottom: 3rem;
+}
+
+.cta-btn {
+    background: var(--primary);
+    color: var(--bg-dark);
+    padding: 1rem 2.5rem;
+    border-radius: 100px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.cta-btn:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+/* Section Common */
+section {
+    border-bottom: 1px solid var(--border-dark);
+}
+
+.section-light {
+    background-color: var(--bg-light);
+    color: var(--text-on-light);
+}
+
+.section-light .section-title {
+    color: var(--text-on-light);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+}
+
+.section-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+/* Cards / Bento Grid */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1px;
+    background-color: var(--border-dark);
+    border: 1px solid var(--border-dark);
+}
+
+.card {
+    background-color: var(--bg-dark);
+    padding: 3rem;
+    grid-column: span 4;
+    transition: var(--transition);
+}
+
+.card.large {
+    grid-column: span 8;
+}
+
+.card:hover {
+    background-color: var(--secondary);
+}
+
+.card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+
+.card p {
+    color: var(--text-muted);
+}
+
+/* Specific for Light Section */
+.section-light .card-grid {
+    background-color: var(--border-light);
+    border: 1px solid var(--border-light);
+}
+
+.section-light .card {
+    background-color: var(--bg-light);
+}
+
+.section-light .card:hover {
+    background-color: #fff;
+}
+
+/* Form */
+.contact-form {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 1.5rem;
+    background: transparent;
+    border: 1px solid var(--border-dark);
+    color: var(--text-on-dark);
+    font-size: 1rem;
+    border-radius: 4px;
+}
+
+.section-light input, .section-light textarea {
+    border-color: var(--border-light);
+    color: var(--text-on-light);
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* Footer / Dark Call to Action */
+.footer-cta {
+    background-color: #1a2b1a; /* Darker green from ref */
+    color: var(--text-on-dark);
+    text-align: center;
+    padding: 8rem 2rem;
+}
+
+.footer-cta h2 {
+    font-size: 4rem;
+    margin-bottom: 2rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .card { grid-column: span 6; }
+    .card.large { grid-column: span 12; }
+}
+
+@media (max-width: 768px) {
+    .card { grid-column: span 12; }
+    .input-row { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 3.5rem; }
+    .section-title { font-size: 2.25rem; flex-direction: column; align-items: flex-start; gap: 1rem; }
+}
